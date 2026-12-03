@@ -19,8 +19,7 @@
       <div class="brand">
         <span class="brand-icon">📈</span>
         <div>
-          <div class="brand-title">Belove Value Screener</div>
-          <div class="brand-sub">Cheap &amp; Good</div>
+          <div class="brand-title">Belove Value Screener</div>          
         </div>
       </div>
 
@@ -40,7 +39,7 @@
 
       <!-- Run button -->
       <button id="run-btn" class="run-btn">
-        Start Scan
+        Run Scan
       </button>
 
       <div class="divider"></div>
@@ -55,7 +54,7 @@
       <!-- Top N -->
       <section class="sidebar-section">
         <label class="field-label" for="top-n">Top N Results to Display</label>
-        <input type="number" id="top-n" class="input" value="30" min="5" max="100">
+        <input type="number" id="top-n" class="input" value="30" min="10" max="100">
       </section>
 
       <button id="advanced-toggle" class="advanced-toggle">⚙ Advanced Settings ▾</button>
@@ -123,7 +122,7 @@
         <ul>
           <li><strong>EY (Earnings Yield)</strong> = EBIT / Enterprise Value</li>
           <li><strong>ROC (Return on Capital)</strong> = EBIT / (Net Working Capital + Net Fixed Assets)</li>
-          <li><strong>MF Score</strong> = Combined rank (lower is better)</li>
+          <li><strong>Combined Score</strong> = Combined rank (lower is better)</li>
         </ul>
         <p class="excl-note">Excludes financial services, utilities, and real estate as per Greenblatt's methodology.</p>
       </div>
@@ -289,7 +288,7 @@ function showError(msg) {
   document.getElementById("error-message").textContent = msg;
   showOnly("error-state");
   document.getElementById("run-btn").disabled = false;
-  document.getElementById("run-btn").textContent = "🚀 Run Scan";
+  document.getElementById("run-btn").textContent = "Run Scan";
   if (eventSource) { eventSource.close(); eventSource = null; }
 }
 
@@ -547,7 +546,7 @@ function renderResults(results, count, total_analyzed, summary) {
     <div class="stat-card"><div class="stat-val">${total_analyzed.toLocaleString()}</div><div class="stat-label">Stocks Analyzed</div></div>
     <div class="stat-card"><div class="stat-val">${(avgEY*100).toFixed(2)}%</div><div class="stat-label">Avg Earnings Yield</div></div>
     <div class="stat-card"><div class="stat-val">${(avgROC*100).toFixed(2)}%</div><div class="stat-label">Avg ROC</div></div>
-    <div class="stat-card"><div class="stat-val">${Math.round(topScore)}</div><div class="stat-label">Top MF Score</div></div>
+    <div class="stat-card"><div class="stat-val">${Math.round(topScore)}</div><div class="stat-label">Top Combined Score</div></div>
     <div class="stat-card"><div class="stat-val">${summary?.elapsed_str ?? '—'}</div><div class="stat-label">Scan Time</div></div>
   `;
 
@@ -877,7 +876,7 @@ document.getElementById("ticker-modal").addEventListener("click", (e) => {
           <div class="tk-description" id="${descId}">${desc}</div>
         </div>
         <div class="tk-rank-block">
-          <div class="tk-rank-label">MF Rank <span class="infotip" title="Ranked against the entire market universe. Assumes default ROC and NWC options">ⓘ</span></div>
+          <div class="tk-rank-label">Rank <span class="infotip" title="Ranked against the entire market universe. Assumes default ROC and NWC options">ⓘ</span></div>
           <div class="tk-rank-value">${mf.rank || "none"}</div>
           <div class="tk-rank-sub">${mf.total ? "of " + mf.total.toLocaleString() : (mf.rank ? "" : "not in DB")}</div>
         </div>
@@ -889,7 +888,7 @@ document.getElementById("ticker-modal").addEventListener("click", (e) => {
         <div class="stat-card"><div class="stat-val">${tkFmt(keyMetrics.enterpriseValueTTM, "large")}</div><div class="stat-label">EV</div></div>
         <div class="stat-card"><div class="stat-val ${eyColorClass}">${eyVal}</div><div class="stat-label">Earnings Yield</div></div>
         <div class="stat-card"><div class="stat-val">${rocVal}</div><div class="stat-label">ROC</div></div>
-        <div class="stat-card"><div class="stat-val">${mf.mf_score ? Math.round(mf.mf_score) : "n/a"}</div><div class="stat-label">MF Score</div></div>
+        <div class="stat-card"><div class="stat-val">${mf.mf_score ? Math.round(mf.mf_score) : "n/a"}</div><div class="stat-label">Combined Score</div></div>
       </div>
 
       <div class="tk-sections">
@@ -898,7 +897,7 @@ document.getElementById("ticker-modal").addEventListener("click", (e) => {
           <table class="tk-table">
             <tr><td class="tk-td-label">P/E (TTM)</td><td class="tk-td-val">${tkFmt(ratios.peRatioTTM, "ratio")}</td></tr>
             <tr><td class="tk-td-label">P/B</td><td class="tk-td-val">${tkFmt(ratios.priceToBookRatioTTM, "ratio")}</td></tr>
-            <tr><td class="tk-td-label">EV / EBITDA</td><td class="tk-td-val">${tkFmt(keyMetrics.evToOperatingCashFlowTTM || ratios.enterpriseValueMultipleTTM, "x")}</td></tr>
+            <tr><td class="tk-td-label">EV / EBITDA</td><td class="tk-td-val">${tkFmt(ratios.enterpriseValueMultipleTTM || ratios.enterpriseValueMultipleTTM, "x")}</td></tr>
             <tr><td class="tk-td-label">EV / Revenue</td><td class="tk-td-val">${tkFmt(keyMetrics.evToSalesTTM, "x")}</td></tr>
             <tr><td class="tk-td-label">P/FCF</td><td class="tk-td-val">${tkFmt(ratios.priceToFreeCashFlowsRatioTTM, "ratio")}</td></tr>
             <tr><td class="tk-td-label">52-wk High</td><td class="tk-td-val">${tkFmt(quote.yearHigh, "price")}</td></tr>
@@ -928,10 +927,12 @@ document.getElementById("ticker-modal").addEventListener("click", (e) => {
             <tr><td class="tk-td-label">Cash & Equiv.</td><td class="tk-td-val">${tkFmt(bal?.cashAndCashEquivalents, "large")}</td></tr>
             <tr><td class="tk-td-label">Total Debt</td><td class="tk-td-val">${tkFmt(bal?.totalDebt, "large")}</td></tr>
             <tr><td class="tk-td-label">FCF / Share</td><td class="tk-td-val">${tkFmt(keyMetrics.freeCashFlowPerShareTTM, "price")}</td></tr>
-            <tr><td class="tk-td-label">Dividend Yield</td><td class="tk-td-val">${tkFmt(ratios.dividendYieldTTM, "pct")}</td></tr>            
-            <td class="tk-td-label"><span class="tip tip-wrap tip-up" data-tip="A measure of financial strength. Higher is better. Below 3 suggests deteriorating fundamentals.">F-Score</span></td>
-			<td class="tk-td-label"><span class="tip tip-wrap tip-up" data-tip="Risk of bankruptcy. Above 2.99: safe. 1.81–2.99: grey zone. Below 1.81: distressed.">Z-Score</span></td>
+            <tr><td class="tk-td-label">Dividend Yield</td><td class="tk-td-val">${tkFmt(ratios.dividendYieldTTM, "pct")}</td></tr>  
+			<tr><td class="tk-td-label">Dividend Yield</td><td class="tk-td-val">${tkFmt(ratios.dividendYieldTTM, "pct")}</td></tr>
+            <tr><td class="tk-td-label"><span class="tip tip-wrap tip-up" data-tip="A measure of financial strength. Higher is better. Below 3 suggests deteriorating fundamentals.">F-Score</span></td><td class="tk-td-val">${d.f_score != null ? d.f_score + "/9" : "—"}</td></tr>
+            <tr><td class="tk-td-label"><span class="tip tip-wrap tip-up" data-tip="Risk of bankruptcy. Above 2.99: safe. 1.81–2.99: grey zone. Below 1.81: distressed.">Z-Score</span></td><td class="tk-td-val">${zVal != null ? parseFloat(zVal).toFixed(2) : "—"}</td></tr>
           </table>
+		  </table>
         </div>
 
         <div class="tk-section">
