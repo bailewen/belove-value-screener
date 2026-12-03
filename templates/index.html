@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Magic Formula Screener</title>
+<title>Belove Value Screener – Cheap &amp; Good</title>
 
 <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist@2.27.0/plotly.min.js"></script>
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
@@ -19,8 +19,8 @@
       <div class="brand">
         <span class="brand-icon">📈</span>
         <div>
-          <div class="brand-title">Magic Formula</div>
-          <div class="brand-sub">Greenblatt Screener</div>
+          <div class="brand-title">Belove Value Screener</div>
+          <div class="brand-sub">Cheap &amp; Good</div>
         </div>
       </div>
 
@@ -98,8 +98,8 @@
 <main class="main">
 
   <div class="main-header">
-    <h1 class="main-title">Magic Formula</h1>
-    <p class="main-sub">Based on Joel Greenblatt's strategy using Financial Modeling Prep data.</p>
+    <h1 class="main-title">Cheap &amp; Good</h1>
+    <p class="main-sub">A value investing screener based on Joel Greenblatt's strategy using Financial Modeling Prep data.</p>
   </div>
 
  <div class="tab-bar">
@@ -111,7 +111,7 @@
     <!-- Idle state -->
     <div id="idle-state" class="idle-state">
       <div class="idle-icon">📊</div>
-      <h2>Configure your scan and click <em>Run Magic Formula Scan</em></h2>
+      <h2>Configure your scan and click <em>Run Scan</em></h2>
       <div class="how-it-works">
         <h3>How it works</h3>
         <ol>
@@ -119,7 +119,7 @@
           <li><strong>Set minimum market cap</strong> — Filter out micro-cap stocks</li>          
           <li><strong>Run the scan</strong> — Screener analyzes fundamentals and ranks stocks</li>
         </ol>
-        <h3>Magic Formula Metrics</h3>
+        <h3>Ranking Metrics</h3>
         <ul>
           <li><strong>EY (Earnings Yield)</strong> = EBIT / Enterprise Value</li>
           <li><strong>ROC (Return on Capital)</strong> = EBIT / (Net Working Capital + Net Fixed Assets)</li>
@@ -222,7 +222,7 @@
   <!-- States -->
   <div id="ticker-idle" class="ticker-idle">
     <div class="idle-icon">🔍</div>
-    <p>Enter a ticker symbol to view fundamentals and Magic Formula metrics.</p>
+    <p>Enter a ticker symbol to view fundamentals and ranking metrics.</p>
   </div>
 
   <div id="ticker-loading" class="hidden ticker-idle">
@@ -289,7 +289,7 @@ function showError(msg) {
   document.getElementById("error-message").textContent = msg;
   showOnly("error-state");
   document.getElementById("run-btn").disabled = false;
-  document.getElementById("run-btn").textContent = "🚀 Run Magic Formula Scan";
+  document.getElementById("run-btn").textContent = "🚀 Run Scan";
   if (eventSource) { eventSource.close(); eventSource = null; }
 }
 
