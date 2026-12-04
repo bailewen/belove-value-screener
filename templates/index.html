@@ -505,10 +505,14 @@ const COL_LABELS = {
 const COL_TIPS = {
   EY:  "Earnings Yield = EBIT / Enterprise Value. Higher means cheaper.",
   ROC: "Return on Capital = EBIT / (Net Working Capital + Net Fixed Assets). Higher means a better business.",  
-  ZScore: "A measure of bankruptcy risk.\nSafe: 3.00 or higher. Grey zone: 1.81 to 2.99. Distressed: below 1.81.",
-  FScore: "A measure of financial strength from 0 to 9.\nHigher is better. Below 3 suggests deteriorating fundamentals.",
+  ZScore: "A measure of bankruptcy risk.\nBelow 1.81: distressed.\n1.81 to below 3: grey zone.\n3 or higher: safe.",
+  FScore: "A measure of financial strength from 0 to 9.\n0–2: weak.\n3–6: moderate.\n7–9: strong.",
   MF_score: "EY rank + ROC rank. Lower is better."
 };
+
+document.querySelectorAll("[data-tip-key]").forEach(el => {
+  el.dataset.tip = COL_TIPS[el.dataset.tipKey];
+});
 	
 let sortCol = null;
 let sortAsc = true;
