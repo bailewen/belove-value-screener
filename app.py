@@ -466,8 +466,10 @@ def _run_scan(scan_id: str, params: dict, q: queue.Queue, api_key: str):
         include_intangibles = params.get("include_intangibles", False)
         include_cash = params.get("include_cash", False)
         include_short_debt = params.get("include_short_debt", False)
-        compute_z = params.get("compute_z", False)
-        compute_f = params.get("compute_f", False)
+        compute_z = params.get("compute_z", True)
+        compute_f = params.get("compute_f", True)
+        min_z = params.get("min_z")
+        min_f = params.get("min_f")
 
         # ── Step 1: Gather symbols ─────────────────────────────────────────
         _push(q, {"type": "status", "message": "Gathering symbols from vault…", "step": 1})
