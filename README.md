@@ -91,7 +91,7 @@ If you decide to set up a cron job to keep the data fresh, note that the cron jo
 
 ```
 FMP_API_KEY=my_key_here
-0 2 * * 0 /path/to/valuescreener/venv/bin/python /path/to/valuescreener/deep_scan.py
+0 2 * * 0 /path/to/belove-value-screener/venv/bin/python /path/to/belove-value-screener/deep_scan.py
 ```
 
 ## Disclaimer
