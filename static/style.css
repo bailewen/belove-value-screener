@@ -1072,7 +1072,7 @@ tr.desc-row td {
   z-index: 100;
   pointer-events: none;
 }
-.tip-wrap:hover::after { white-space: normal; width: 220px; }
+.tip-wrap:hover::after { white-space: pre-line; width: 220px; }
 .tip-right:hover::after { left: auto; right: 0; }
 .tip-center:hover::after { left: 50%; transform: translateX(-50%); }
 .tip-up:hover::after { top: auto; bottom: 130%; }
