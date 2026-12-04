@@ -560,6 +560,14 @@ def _run_scan(scan_id: str, params: dict, q: queue.Queue, api_key: str):
 
         # ── Step 3: Rank ───────────────────────────────────────────────────
         df = pd.DataFrame(records)
+        if min_z is not None and "ZScore" in df.columns:
+            df = df[df["ZScore"] >= float(min_z)]
+        if min_f is not None and "FScore" in df.columns:
+            df = df[df["FScore"] >= float(min_f)]
+        if df.empty:
+            _push(q, {"type": "error", "message": "No stocks passed the Z-Score / F-Score minimums. Try lowering them."})
+            _finalize(scan_id, error="No stocks passed Z/F minimums.")
+            return
         ranked = mf.magic_formula_rank(df)
         priority_cols = ["ticker", "name", "EY", "ROC", "exchange", "industry", "country", "MF_score"]
         remaining_cols = [c for c in ranked.columns if c not in priority_cols]
