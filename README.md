@@ -47,7 +47,7 @@ These instructions assume a Linux environment.
 
    ```bash
    git clone https://github.com/bailewen/belove-value-screener.git
-   cd valueformula
+   cd belove-value-screener
    ```
 
 2. Create a virtual environment:
