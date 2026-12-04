@@ -84,10 +84,17 @@
       <!-- Miscelaneous checks -->
       <section class="sidebar-section">
         <div class="section-label"> Misc Checks (Optional)</div>
-		<label class="toggle-row"><input type="checkbox" id="include-international"> Include non-US</label>
-		<label class="toggle-row"><input type="checkbox" id="check-debt-revenue"> D/E decreasing + Revenue increasing</label>
+        <label class="field-label" for="min-z"><span class="tip tip-wrap" data-tip="Altman Z-Score: bankruptcy risk. Safe: 3.00 or higher. Grey zone: 1.81 to 2.99. Distressed: below 1.81.">Min Z-Score</span></label>
+        <input type="number" id="min-z" class="input" step="0.1" placeholder="No minimum">
+
+        <label class="field-label" for="min-f"><span class="tip tip-wrap" data-tip="Piotroski F-Score: financial strength from 0 to 9. Higher is better. Below 3 suggests deteriorating fundamentals.">Min F-Score</span></label>
+        <input type="number" id="min-f" class="input" min="0" max="9" step="1" placeholder="No minimum">
+
+        <div class="divider"></div>
+        <label class="toggle-row"><input type="checkbox" id="include-international"> Include non-US</label>
+        <label class="toggle-row"><input type="checkbox" id="check-debt-revenue"> D/E decreasing + Revenue increasing</label>
         <label class="toggle-row"><input type="checkbox" id="check-cashflow"> Cash flow exceeds net income</label>
-	</section>
+      </section>
 
       </div><!-- end advanced-drawer -->
       </div><!-- end sidebar-inner -->
@@ -331,6 +338,8 @@ function collectParams() {
       check_cashflow: document.getElementById("check-cashflow").checked, 
 	  compute_z: true,
       compute_f: true,
+	  min_z: document.getElementById("min-z").value === "" ? null : parseFloat(document.getElementById("min-z").value),
+      min_f: document.getElementById("min-f").value === "" ? null : parseFloat(document.getElementById("min-f").value),
   };
 }
 	
