@@ -897,7 +897,7 @@ document.getElementById("ticker-modal").addEventListener("click", (e) => {
           <table class="tk-table">
             <tr><td class="tk-td-label">P/E (TTM)</td><td class="tk-td-val">${tkFmt(ratios.peRatioTTM, "ratio")}</td></tr>
             <tr><td class="tk-td-label">P/B</td><td class="tk-td-val">${tkFmt(ratios.priceToBookRatioTTM, "ratio")}</td></tr>
-            <tr><td class="tk-td-label">EV / EBITDA</td><td class="tk-td-val">${tkFmt(ratios.enterpriseValueMultipleTTM || ratios.enterpriseValueMultipleTTM, "x")}</td></tr>
+            <tr><td class="tk-td-label">EV / EBITDA</td><td class="tk-td-val">${tkFmt(ratios.enterpriseValueMultipleTTM, "x")}</td></tr>
             <tr><td class="tk-td-label">EV / Revenue</td><td class="tk-td-val">${tkFmt(keyMetrics.evToSalesTTM, "x")}</td></tr>
             <tr><td class="tk-td-label">P/FCF</td><td class="tk-td-val">${tkFmt(ratios.priceToFreeCashFlowsRatioTTM, "ratio")}</td></tr>
             <tr><td class="tk-td-label">52-wk High</td><td class="tk-td-val">${tkFmt(quote.yearHigh, "price")}</td></tr>
