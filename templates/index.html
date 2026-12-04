@@ -83,14 +83,39 @@
 
       <!-- Miscelaneous checks -->
       <section class="sidebar-section">
-        <div class="section-label"> Misc Checks (Optional)</div>        
-		<label class="field-label" for="min-z"><span class="tip tip-wrap" data-tip-key="ZScore">Min Z-Score</span></label>
-        <input type="number" id="min-z" class="input" step="0.1" placeholder="No minimum">
-        
-		<label class="field-label" for="min-f"><span class="tip tip-wrap" data-tip-key="FScore">Min F-Score</span></label>
-        <input type="number" id="min-f" class="input" min="0" max="9" step="1" placeholder="No minimum">
+        <div class="section-label"> Misc Checks (Optional)</div>
+
+        <div class="inline-filter-row">
+          <label class="field-label" for="min-z">
+            <span class="tip tip-wrap" data-tip-key="ZScore">Min Z-Score</span>
+          </label>
+          <select id="min-z" class="input input-compact">
+            <option value="">Any</option>
+            <option value="1.81">1.81</option>
+            <option value="3">3.00</option>
+          </select>
+        </div>
+
+        <div class="inline-filter-row">
+          <label class="field-label" for="min-f">
+            <span class="tip tip-wrap" data-tip-key="FScore">Min F-Score</span>
+          </label>
+          <select id="min-f" class="input input-compact">
+            <option value="">Any</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+          </select>
+        </div>
 
         <div class="divider"></div>
+
         <label class="toggle-row"><input type="checkbox" id="include-international"> Include non-US</label>
         <label class="toggle-row"><input type="checkbox" id="check-debt-revenue"> D/E decreasing + Revenue increasing</label>
         <label class="toggle-row"><input type="checkbox" id="check-cashflow"> Cash flow exceeds net income</label>
@@ -104,7 +129,7 @@
 <main class="main">
 
   <div class="main-header">
-    <h1 class="main-title"Quality at a Discount</h1>
+    <h1 class="main-title">Quality at a Discount</h1>
     <p class="main-sub">A value investing screener based on Joel Greenblatt's strategy using Financial Modeling Prep data.</p>
   </div>
 
