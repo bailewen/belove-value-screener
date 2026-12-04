@@ -124,7 +124,7 @@ def download_csv(scan_id):
         io.BytesIO(csv_bytes),
         mimetype="text/csv",
         as_attachment=True,
-        download_name=f"magic_formula_{timestamp}.csv"
+        download_name=f"value_screener_{timestamp}.csv"
     )
 
 # ── Single stock detail page — queries raw_json_vault and company_cache ──────

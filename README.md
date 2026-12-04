@@ -1,8 +1,8 @@
-# Magic Formula Stock Screener
+# Belove Value Screener
 
 ## What it does
 
-There is a stock screener based on Joel Greenblatt's "magic formula" and a single ticker lookup for a deeper dive into the metrics of individual stocks.
+There is a stock screener based on Joel Greenblatt's "value formula" and a single ticker lookup for a deeper dive into the metrics of individual stocks.
 
 ## How it works
 
@@ -10,15 +10,15 @@ There are 3 main parts:
 
 - A screener that scans US markets for value stocks
 - A deep scan that saves JSON blobs for single ticker lookup
-- A webpage hosted at [magic.omarbelove.com](https://magic.omarbelove.com)
+- A webpage hosted at [value.omarbelove.com](https://value.omarbelove.com)
 
 ### The screener
 
-A Python script (`magicformula.py`) pulls data from a Financial Modeling Prep (FMP) endpoint, and data is cached to a SQLite database, `cache.db`, for 7 days. This is not intended for active trading, so data doesn't need to be any fresher than that.
+A Python script (`valueformula.py`) pulls data from a Financial Modeling Prep (FMP) endpoint, and data is cached to a SQLite database, `cache.db`, for 7 days. This is not intended for active trading, so data doesn't need to be any fresher than that.
 
 It uses 10 threads at a time to reduce wait times and maximize my rate limit, and WAL mode reduces lock contention.
 
-Results are displayed on the "Screener" tab found at [magic.omarbelove.com](https://magic.omarbelove.com) (hosted on a DigitalOcean droplet). But you can deploy it locally as well and launch it using <http://127.0.0.1:5000> from your browser. Note that if you decide to host it yourself, you will need your own FMP API key.
+Results are displayed on the "Screener" tab found at [value.omarbelove.com](https://value.omarbelove.com) (hosted on a DigitalOcean droplet). But you can deploy it locally as well and launch it using <http://127.0.0.1:5000> from your browser. Note that if you decide to host it yourself, you will need your own FMP API key.
 
 ### The Single Ticker
 
@@ -28,7 +28,7 @@ You can run the scan manually, but I prefer a weekly cron job.
 
 ### The webpage
 
-The website, [magic.omarbelove.com](https://magic.omarbelove.com), is deployed on a DigitalOcean droplet and served up by a Flask app. Scan results are displayed on one tab and are exportable to CSV. If the cache is warm a full scan can be as quick as 5 or 6 minutes, but if it's cold, a scan takes about 20 minutes or so. The single ticker lookup, displayed on a second tab, is almost instant.
+The website, [value.omarbelove.com](https://value.omarbelove.com), is deployed on a DigitalOcean droplet and served up by a Flask app. Scan results are displayed on one tab and are exportable to CSV. If the cache is warm a full scan can be as quick as 5 or 6 minutes, but if it's cold, a scan takes about 20 minutes or so. The single ticker lookup, displayed on a second tab, is almost instant.
 
 ## How to deploy it locally
 
@@ -46,8 +46,8 @@ These instructions assume a Linux environment.
 1. Clone the repository and enter its directory:
 
    ```bash
-   git clone https://github.com/bailewen/magicformula.git
-   cd magicformula
+   git clone https://github.com/bailewen/belove-value-screener.git
+   cd valueformula
    ```
 
 2. Create a virtual environment:
@@ -91,7 +91,7 @@ If you decide to set up a cron job to keep the data fresh, note that the cron jo
 
 ```
 FMP_API_KEY=my_key_here
-0 2 * * 0 /path/to/magicformula/venv/bin/python /path/to/magicformula/deep_scan.py
+0 2 * * 0 /path/to/valuescreener/venv/bin/python /path/to/valuescreener/deep_scan.py
 ```
 
 ## Disclaimer
