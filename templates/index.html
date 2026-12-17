@@ -91,8 +91,8 @@
           </label>
           <select id="min-z" class="input input-compact">
             <option value="">No min</option>
-            <option value="1.81">1.81</option>
-            <option value="3">3.00</option>
+            <option value="1.81">1.81 (gray or better)</option>
+            <option value="3">3.00 (safe)</option>
           </select>
         </div>
 
@@ -102,15 +102,8 @@
           </label>
           <select id="min-f" class="input input-compact">
             <option value="">No min</option>
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-            <option value="5">5</option>
-            <option value="6">6</option>
-            <option value="7">7</option>
-            <option value="8">8</option>
-            <option value="9">9</option>
+            <option value="4">4 (middle or better)</option>
+            <option value="7">7 (strong)</option>
           </select>
         </div>
 
@@ -530,8 +523,8 @@ const COL_LABELS = {
 const COL_TIPS = {
   EY:  "Earnings Yield = EBIT / Enterprise Value. Higher means cheaper.",
   ROC: "Return on Capital = EBIT / (Net Working Capital + Net Fixed Assets). Higher means a better business.",  
-  ZScore: "Measures bankruptcy risk.\nDistressed: Below 1.81\nGrey zone: 1.81 – 2.99\nSafe: 3.00+",
-  FScore: "Measures financial strength (0–9).\nWeak: 0–2\nModerate: 3–6\nStrong: 7–9",
+  ZScore: "Altman Z-score: Measures bankruptcy risk.\nDistressed: Below 1.81\nGray zone: 1.81 – 2.99\nSafe: 3.00+",
+  FScore: "Piotrosky F-Score: Measures financial strength (0–9).\nWeak: 0–3\nMiddle: 4–6\nStrong: 7–9",
   MF_score: "EY rank + ROC rank. Lower is better."
 };
 
