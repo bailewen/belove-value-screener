@@ -95,6 +95,25 @@ def run_deep_scan():
     conn.close()
     print(f"Done: {ok} stored, {skip} skipped/failed")
 
+def prune_stale(days=30):
+    """Drop tickers that haven't refreshed in `days` days (delisted, merged)."""
+    conn = get_conn()
+    cur = conn.execute("""
+        DELETE FROM raw_json_vault
+        WHERE ticker IN (
+            SELECT ticker FROM raw_json_vault
+            WHERE endpoint = 'profile'
+              AND last_updated < datetime('now', ?)
+        )
+        AND EXISTS (
+            SELECT 1 FROM raw_json_vault
+            WHERE last_updated > datetime('now', '-1 day')
+        )
+    """, (f"-{days} days",))
+    conn.commit()
+    conn.close()
+    print(f"Pruned {cur.rowcount} stale rows.")
+
 def run_mf_universe():
     """
     After deep scan, compute EY/ROC/MF_score for all tickers in raw_json_vault
@@ -170,6 +189,7 @@ def run_mf_universe():
 if __name__ == "__main__":
     _init_db()
     run_deep_scan()
+    prune_stale()   
     run_mf_universe()
 
 
